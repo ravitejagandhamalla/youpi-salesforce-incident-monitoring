@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sent_Outreach_Requires_Channel</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+  Outcome__c = &quot;Sent&quot;,
+  ISBLANK(TEXT(Channel__c))
+)</errorConditionFormula>
+    <errorDisplayField>Channel__c</errorDisplayField>
+    <errorMessage>Select a channel before marking outreach as Sent</errorMessage>
+</ValidationRule>
