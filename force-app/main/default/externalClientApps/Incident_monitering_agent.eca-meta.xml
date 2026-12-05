@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ExternalClientApplication xmlns="http://soap.sforce.com/2006/04/metadata">
-    <contactEmail>23p61a0571@vbithyd.ac.in</contactEmail>
-    <distributionState>Local</distributionState>
-    <isProtected>false</isProtected>
-    <label>Incident Monitoring Ingest</label>
-    <orgScopedExternalApp>00DdM00000rDZMP:Incident_monitering_agent</orgScopedExternalApp>
-</ExternalClientApplication>

@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
-    <fullName>Priority_Score_Max_100</fullName>
-    <active>true</active>
-    <errorConditionFormula>Priority_Score__c &gt; 100</errorConditionFormula>
-    <errorDisplayField>Priority_Score__c</errorDisplayField>
-    <errorMessage>Priority Score cannot exceed 100.</errorMessage>
-</ValidationRule>
