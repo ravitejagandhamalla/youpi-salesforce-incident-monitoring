@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sent_Outreach_Requires_Notes</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Outcome__c = &quot;Sent&quot;, ISBLANK(Notes__c))</errorConditionFormula>
+    <errorDisplayField>Notes__c</errorDisplayField>
+    <errorMessage>Add outreach notes before marking it as Sent</errorMessage>
+</ValidationRule>

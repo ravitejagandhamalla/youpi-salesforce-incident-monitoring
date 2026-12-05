@@ -1,0 +1,37 @@
+<template>
+    <lightning-card title="Incident Command Center" icon-name="standard:incident">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <template lwc:if={errorMessage}>
+                <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">{errorMessage}</div>
+            </template>
+            <template lwc:if={incident}>
+                <div class="incident-header slds-m-bottom_medium">
+                    <div>
+                        <p class="eyebrow">{incident.Name}</p>
+                        <h2 class="slds-text-heading_medium">{incident.Affected__c}</h2>
+                    </div>
+                    <div class="badges">
+                        <lightning-badge label={incident.Severity__c}></lightning-badge>
+                        <lightning-badge label={incident.Status__c}></lightning-badge>
+                    </div>
+                </div>
+                <div class="summary-grid slds-m-bottom_large">
+                    <div class="metric"><span class="metric-value">{impactCount}</span><span class="metric-label">Impacted accounts</span></div>
+                    <div class="metric"><span class="metric-value">{needsUpdateCount}</span><span class="metric-label">Need an update</span></div>
+                    <div class="metric"><span class="metric-value">{criticalCount}</span><span class="metric-label">High priority cases</span></div>
+                </div>
+                <div class="actions slds-m-bottom_small">
+                    <lightning-button label="Find impacted customers" variant="brand" onclick={handleGenerate} disabled={isBusy}></lightning-button>
+                    <lightning-button label="Refresh" class="slds-m-left_x-small" onclick={handleRefresh} disabled={isBusy}></lightning-button>
+                </div>
+                <template lwc:if={isBusy}><lightning-spinner alternative-text="Loading incident data"></lightning-spinner></template>
+                <template lwc:if={hasImpacts}>
+                    <lightning-datatable key-field="id" data={impacts} columns={columns} hide-checkbox-column></lightning-datatable>
+                </template>
+                <template lwc:else>
+                    <div class="empty-state">No impacted customers yet. Add active Customer Product records for this product, then select <strong>Find impacted customers</strong>.</div>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

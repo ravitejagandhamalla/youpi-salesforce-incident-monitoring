@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Outreach_Count__c</fullName>
+    <description>Counts Customer Outreach records linked to this incident impact record.</description>
+    <inlineHelpText>Number of customer outreach activities associated with this impact record.</inlineHelpText>
+    <label>Outreach Count</label>
+    <summaryForeignKey>Customer_Outreach__c.Incident_Impact__c</summaryForeignKey>
+    <summaryOperation>count</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>
